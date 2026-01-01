@@ -1,55 +1,67 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report:
+- Version change: 0.1.0 → 1.0.0
+- Modified principles: All placeholder principles replaced with Todo app specific principles
+- Added sections: Core Features section, Development Workflow section
+- Removed sections: None
+- Templates requiring updates: N/A - this is the initial constitution
+- Follow-up TODOs: None
+-->
+
+# Command-line Todo Application Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Spec-Driven Development (NON-NEGOTIABLE)
+Every feature and functionality must be defined in a specification before implementation begins. All development follows the Spec-Driven Development approach where specifications drive implementation decisions. This ensures clear requirements, testable outcomes, and maintainable code.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Interactive CLI Design
+The application must provide a persistent interactive command-line interface that remains active until the user explicitly chooses to exit. The interface follows a menu-driven approach where users can navigate between options and return to the main menu after each operation. The session must not close unexpectedly.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. In-Memory Data Storage
+All task data must be stored in memory only, without using external databases or persistent file storage. This keeps the application lightweight and simple while meeting the core requirements. Data persistence is not required beyond the current session.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Clean Architecture and Maintainability
+Code must follow clean architecture principles with clear separation of concerns. The application structure should be maintainable with well-defined modules for task management, user interface, and data operations. No unnecessary complexity or over-engineering is allowed.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Minimal Dependencies
+The application must use Python standard library components wherever possible. No external dependencies should be added without explicit approval. This ensures the application remains lightweight, secure, and easy to run without complex setup.
 
-### [PRINCIPLE_6_NAME]
+### VI. User Experience Consistency
+The application must provide consistent user experience across all operations. After each operation, the user returns to the main menu. Clear feedback must be provided for all user actions. Confirmation is required before destructive operations like deletion.
 
+## Core Features Requirements
 
-[PRINCIPLE__DESCRIPTION]
+The application must implement exactly these five core features:
+- Add a task (with title and description)
+- View all tasks with status indicators (complete/incomplete)
+- Update task details (title, description, or status)
+- Delete tasks by ID with confirmation
+- Mark tasks complete/incomplete with clear status indication
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+All features must be accessible through the interactive CLI menu system.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+## Development Workflow
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+Technology Stack: Python 3.13+, UV package manager, Claude Code, Spec-Kit Plus
+Project Structure:
+- `/constitution.md` - Project principles and governance
+- `/specs_history/` - Feature specifications
+- `/src/` - Source code
+- `README.md` - Project documentation
+- `CLAUDE.md` - Claude Code configuration
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+Development Process:
+- Every feature must be specified before implementation
+- Code must pass linting and structure review
+- All core features must be tested before delivery
+- Interactive CLI must work persistently until Exit option selected
+- No auto-generation of files without explicit approval
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution serves as the final authority for all project decisions. All development practices must comply with the principles outlined above. Any feature changes must be reflected in this constitution first before implementation. All code reviews and quality gates must verify compliance with these principles.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+The constitution may only be amended through explicit approval and proper documentation of changes.
+
+**Version**: 1.0.0 | **Ratified**: 2026-01-01 | **Last Amended**: 2026-01-01
